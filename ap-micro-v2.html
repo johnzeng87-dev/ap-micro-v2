@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Microeconomics · Interactive Learning</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0b1020;--ink2:#344054;--ink3:#667085;
+  --bg:#fefbf6;--bg2:#fff5e6;--card:#ffffff;
+  --brand:#ff6b35;--brand2:#f7931e;--brand3:#ffd166;
+  --blue:#118ab2;--blue2:#06a3d9;
+  --green:#06d6a0;--green2:#048a81;
+  --purple:#9d4edd;--purple2:#7b2cbf;
+  --pink:#ef476f;--pink2:#d62839;
+  --yellow:#ffd166;
+  --bd:#ecd9b7;
+  --shadow:0 6px 24px rgba(247,147,30,.12);
+  --shadow2:0 2px 8px rgba(11,16,32,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.72;font-size:15.5px;
+  background-image:
+    radial-gradient(at 10% 0%,#ffe8d6 0,transparent 50%),
+    radial-gradient(at 90% 100%,#fff0c2 0,transparent 50%);
+  background-attachment:fixed;min-height:100vh;
+}
+
+/* Top hero */
+.hero{
+  background:linear-gradient(135deg,#ff6b35 0%,#f7931e 50%,#ffd166 100%);
+  color:#fff;padding:1.3rem 1rem;text-align:center;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 4px 30px rgba(255,107,53,.3);
+}
+.hero h1{font-size:1.55rem;font-weight:800;letter-spacing:.3px}
+.hero h1 .emoji{font-size:1.8rem;vertical-align:middle}
+.hero p{opacity:.95;font-size:.82rem;margin-top:.15rem;font-weight:500}
+
+/* Nav */
+.nav{
+  display:flex;gap:.4rem;padding:.75rem .5rem;background:#fff;
+  border-bottom:2px solid var(--bd);
+  position:sticky;top:60px;z-index:199;
+  overflow-x:auto;justify-content:center;flex-wrap:wrap;
+}
+.nb{
+  padding:.55rem 1rem;border:2px solid #f4e1c1;border-radius:2rem;
+  background:#fff;cursor:pointer;font-size:.82rem;font-weight:700;
+  color:var(--ink2);transition:all .25s;white-space:nowrap;
+  display:flex;align-items:center;gap:.3rem;
+}
+.nb:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.nb.on{
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#fff;border-color:var(--brand);
+  box-shadow:0 3px 12px rgba(255,107,53,.35);
+}
+
+/* Layout */
+.wrap{max-width:1180px;margin:0 auto;padding:1.3rem}
+.sec{display:none}.sec.on{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.card{
+  background:var(--card);border-radius:1.25rem;padding:1.8rem 2rem;
+  margin-bottom:1.4rem;box-shadow:var(--shadow);
+  border:1px solid var(--bd);position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--brand),var(--brand3),var(--blue),var(--green));
+}
+
+h2.title{
+  font-size:1.5rem;color:var(--ink);margin-bottom:1rem;padding-bottom:.6rem;
+  border-bottom:3px dashed var(--brand3);font-weight:800;
+  display:flex;align-items:center;gap:.5rem;
+}
+.unit-tag{
+  background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+  padding:.2rem .7rem;border-radius:.5rem;font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.weight-tag{
+  background:var(--yellow);color:#92400e;padding:.2rem .6rem;
+  border-radius:.4rem;font-size:.72rem;font-weight:800;margin-left:auto;
+}
+
+h3.topic{
+  font-size:1.2rem;margin:1.6rem 0 .7rem;font-weight:800;
+  color:var(--blue);display:flex;align-items:center;gap:.45rem;
+  padding:.5rem .85rem;background:#e6f7fb;border-radius:.6rem;
+  border-left:5px solid var(--blue);
+}
+h4.sub{
+  font-size:1rem;margin:1.1rem 0 .45rem;color:var(--ink);font-weight:700;
+  display:flex;align-items:center;gap:.35rem;
+}
+
+p{margin:.4rem 0}
+ul,ol{margin:.4rem 0 .4rem 1.4rem}li{margin:.22rem 0}
+strong{color:var(--ink);font-weight:700}
+em{color:var(--ink3);font-style:normal;font-size:.93em}
+
+/* Content boxes with personality */
+.box{border-radius:.75rem;padding:1rem 1.2rem;margin:.8rem 0;font-size:.94rem;position:relative;padding-left:3.2rem}
+.box::before{position:absolute;left:1rem;top:.9rem;font-size:1.4rem;line-height:1}
+
+.def{background:#e6f7fb;border:1px solid #b6e3ef;color:var(--ink)}
+.def::before{content:'📖'}
+.def strong{color:var(--blue2)}
+
+.story{background:linear-gradient(135deg,#fff5e6,#fff0c2);border:1px solid var(--brand3)}
+.story::before{content:'🏭'}
+.story strong{color:var(--brand)}
+.story .title-line{font-weight:800;color:var(--brand);display:block;margin-bottom:.2rem;font-size:.98rem}
+
+.apk{background:#fef2c9;border:1px solid #f5d77b}
+.apk::before{content:'🎯'}
+.apk strong{color:#92400e}
+.apk .title-line{font-weight:800;color:#92400e;display:block;margin-bottom:.3rem;font-size:.98rem}
+
+.form{background:#f3eaff;border:1px solid #d4bbff;font-family:'SF Mono','Courier New',monospace;font-size:.92rem}
+.form::before{content:'∑'}
+.form strong{color:var(--purple2);font-family:-apple-system,sans-serif}
+
+.warn{background:#fee2e4;border:1px solid #fbc2c7}
+.warn::before{content:'⚠️'}
+.warn strong{color:var(--pink2)}
+
+.link{background:#d4f4e8;border:1px solid #a0e3c8}
+.link::before{content:'🔗'}
+.link strong{color:var(--green2)}
+
+.prereq{background:#eef3ff;border:2px dashed #9fb5ff;padding:1.1rem 1.3rem;margin:.8rem 0;border-radius:.75rem;font-size:.93rem;position:relative;padding-left:3.3rem}
+.prereq::before{content:'🧠';position:absolute;left:1rem;top:1.1rem;font-size:1.5rem}
+.prereq strong{color:#3b4cca}
+
+.intuition{background:linear-gradient(135deg,#ffe8d6,#ffd9b8);border:1px solid #ffb892;padding:1rem 1.2rem;margin:.8rem 0;border-radius:.75rem;font-size:.94rem;position:relative;padding-left:3.2rem}
+.intuition::before{content:'💡';position:absolute;left:1rem;top:.9rem;font-size:1.4rem}
+.intuition strong{color:var(--brand)}
+.intuition .title-line{font-weight:800;color:var(--brand);display:block;margin-bottom:.3rem;font-size:.98rem}
+
+/* Chart card */
+.chart-card{
+  background:#fefcf8;border:2px solid var(--bd);border-radius:1rem;
+  padding:1rem 1.2rem;margin:1rem 0;position:relative;
+}
+.chart-card .ctitle{font-weight:800;color:var(--ink);margin-bottom:.4rem;font-size:.98rem;display:flex;align-items:center;gap:.35rem}
+.chart-card .csub{font-size:.82rem;color:var(--ink3);margin-bottom:.5rem}
+canvas{max-width:100%}
+.cc{position:relative;max-width:680px;margin:.5rem auto}
+
+.sg{margin:.7rem 0;padding:.7rem 1rem;background:#fff9ed;border-radius:.6rem;border:1px solid #f5e5ba}
+.sg label{display:block;font-weight:700;margin-bottom:.3rem;font-size:.88rem;color:var(--ink2)}
+.sg input[type=range]{width:100%;cursor:pointer;accent-color:var(--brand)}
+.sv{background:var(--brand);color:#fff;padding:.1rem .6rem;border-radius:.3rem;font-size:.82rem;font-weight:800;margin-left:.3rem}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.88rem;border-radius:.5rem;overflow:hidden}
+th,td{padding:.55rem .7rem;border:1px solid var(--bd);text-align:center}
+th{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:700}
+tr:nth-child(even){background:#fff9ed}
+
+/* Stages visualization */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.8rem 0}
+.stage{padding:.9rem;border-radius:.7rem;text-align:center;font-size:.85rem;font-weight:600}
+.stage .num{display:block;font-size:1.6rem;font-weight:800;margin-bottom:.15rem}
+.stage.s1{background:#d4f4e8;border:2px solid #06d6a0;color:#048a81}
+.stage.s2{background:#fef2c9;border:2px solid #ffd166;color:#92400e}
+.stage.s3{background:#fee2e4;border:2px solid #ef476f;color:#d62839}
+@media(max-width:600px){.stages{grid-template-columns:1fr}}
+
+/* Step cards */
+.steps{counter-reset:step;margin:1rem 0}
+.step{position:relative;padding:1rem 1.2rem 1rem 3.8rem;background:#fff;border:1.5px solid var(--bd);border-radius:.7rem;margin:.6rem 0;box-shadow:var(--shadow2)}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:.9rem;top:.9rem;width:2.2rem;height:2.2rem;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 8px rgba(255,107,53,.3)}
+.step strong{color:var(--brand)}
+
+/* Four cases grid */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0}
+.case{padding:1rem;border-radius:.8rem;font-size:.88rem}
+.case h5{font-size:.95rem;margin-bottom:.4rem;font-weight:800}
+.case.profit{background:#d4f4e8;border:2px solid #06d6a0}
+.case.profit h5{color:#048a81}
+.case.normal{background:#fff3cd;border:2px solid #ffd166}
+.case.normal h5{color:#92400e}
+.case.loss{background:#ffe8d6;border:2px solid var(--brand)}
+.case.loss h5{color:var(--brand)}
+.case.shutdown{background:#fee2e4;border:2px solid var(--pink)}
+.case.shutdown h5{color:var(--pink2)}
+@media(max-width:600px){.cases{grid-template-columns:1fr}}
+
+/* Quick compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0}
+.compare .col{padding:1rem;border-radius:.7rem;font-size:.88rem}
+.compare .col.short{background:#e6f7fb;border-left:4px solid var(--blue)}
+.compare .col.long{background:#f3eaff;border-left:4px solid var(--purple)}
+.compare h5{font-weight:800;margin-bottom:.3rem}
+
+/* Responsive */
+@media(max-width:768px){
+  .card{padding:1.3rem 1.1rem}
+  .wrap{padding:.8rem}
+  h2.title{font-size:1.25rem}
+  .box{padding-left:3rem}
+}
+
+/* Scroll bar */
+::-webkit-scrollbar{height:6px;width:6px}
+::-webkit-scrollbar-thumb{background:var(--brand3);border-radius:3px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1><span class="emoji">🧠</span> AP Microeconomics — Learn It Visually</h1>
+  <p>College Board CED · 一图一点 · 工厂小故事 · 英文主导 · 中文辅助</p>
+</div>
+
+<div class="nav" id="nav">
+  <button class="nb on" onclick="go(0)">🗺️ Map</button>
+  <button class="nb" onclick="go(1)">① Basics</button>
+  <button class="nb" onclick="go(2)">② Supply & Demand</button>
+  <button class="nb" onclick="go(3)">③ Production & Cost ⭐</button>
+  <button class="nb" onclick="go(4)">④ Imperfect Comp.</button>
+  <button class="nb" onclick="go(5)">⑤ Factor Markets</button>
+  <button class="nb" onclick="go(6)">⑥ Market Failure</button>
+</div>
+
+<div class="wrap">
+
+<!-- ======================== MAP ======================== -->
+<div class="sec on" id="s0">
+<div class="card">
+<h2 class="title">🗺️ Course Map · 课程地图</h2>
+<p>This platform follows the <strong>College Board AP Microeconomics CED</strong> exactly. Each unit uses real-world <strong>factory stories 🏭</strong>, gives <strong>one graph per concept 📊</strong>, and explains the <em>intuition</em> before the math.</p>
+
+<h3 class="topic">🎯 Exam Weights</h3>
+<table>
+<tr><th>Unit</th><th>Topic</th><th>Weight</th><th>Difficulty</th></tr>
+<tr><td>1</td><td>Basic Economic Concepts</td><td>12–15%</td><td>⭐⭐</td></tr>
+<tr><td>2</td><td>Supply and Demand</td><td>20–25%</td><td>⭐⭐⭐</td></tr>
+<tr><td>3</td><td><strong>Production, Cost & Perfect Competition</strong></td><td><strong>22–27%</strong> 👑</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td>4</td><td>Imperfect Competition</td><td>15–22%</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td>5</td><td>Factor Markets</td><td>10–13%</td><td>⭐⭐⭐</td></tr>
+<tr><td>6</td><td>Market Failure & Government</td><td>8–13%</td><td>⭐⭐⭐</td></tr>
+</table>
+
+<h3 class="topic">🧭 Study Path · 学习路径</h3>
+<div class="steps">
+<div class="step"><strong>Unit 1 — Scarcity & Trade-offs:</strong> Why economics exists. Learn PPC, opportunity cost, comparative advantage.</div>
+<div class="step"><strong>Unit 2 — Markets:</strong> How supply & demand set prices. Elasticity. Government intervention.</div>
+<div class="step"><strong>Unit 3 — Inside the Firm ⭐:</strong> How a factory decides production. <em>Biggest unit on the exam.</em></div>
+<div class="step"><strong>Unit 4 — Market Power:</strong> What happens when firms can set prices? Monopoly, oligopoly.</div>
+<div class="step"><strong>Unit 5 — Hiring Workers:</strong> How firms buy labor (flip of Units 3-4).</div>
+<div class="step"><strong>Unit 6 — When Markets Fail:</strong> Pollution, public goods, inequality.</div>
+</div>
+</div>
+</div>
+
+<!-- ======================== UNIT 1 ======================== -->
+<div class="sec" id="s1">
+<div class="card">
+<h2 class="title"><span class="unit-tag">UNIT 1</span> Basic Economic Concepts <span class="weight-tag">12–15%</span></h2>
+
+<h3 class="topic">1.1 Scarcity 稀缺性</h3>
+<div class="def"><strong>Scarcity（稀缺）:</strong> Unlimited wants but limited resources. This forces <strong>trade-offs</strong>.<br><em>欲望无限、资源有限 → 必须取舍。</em></div>
+
+<div class="story"><span class="title-line">🏭 Factory Story</span>A bakery has only 8 hours, 3 ovens, and 2 bakers. They can't make <em>infinite</em> bread — they must choose: more sourdough, or more baguettes? That's scarcity in action.</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 1.1</span>
+<strong>Four Factors of Production 四种生产要素</strong>:<br>
+• <strong>Land</strong> 土地 (natural resources)<br>
+• <strong>Labor</strong> 劳动 (human effort)<br>
+• <strong>Capital</strong> 资本 — <em>physical</em> capital like machines, NOT money! 注意：资本指的是机器设备，不是钱<br>
+• <strong>Entrepreneurship</strong> 企业家才能 (organizing the other three)
+</div>
+
+<h3 class="topic">1.2 Production Possibilities Curve (PPC) 生产可能性曲线</h3>
+
+<div class="intuition"><span class="title-line">💡 Intuition</span>Imagine a country with fixed resources making only 2 things: <strong>cars 🚗</strong> and <strong>computers 💻</strong>. The PPC shows every <em>max combination</em> it can produce. Using all resources for cars? That's the X-intercept. All for computers? That's the Y-intercept.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 The Production Possibilities Curve</div>
+  <div class="csub">Blue dot = efficient (on curve) · Red X = wasteful (inside) · Gray = impossible (outside)</div>
+  <div class="sg">
+    <label>Technology growth (shifts PPC outward): <span class="sv" id="techVal">0</span></label>
+    <input type="range" id="techSlider" min="0" max="5" value="0" step="1" oninput="drawPPC()">
+  </div>
+  <div class="cc"><canvas id="ppcChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 1.2 — PPC Points & Shifts</span>
+<strong>Three types of points:</strong><br>
+• <strong>ON the curve</strong> → productively efficient ✅（生产效率最优）<br>
+• <strong>INSIDE</strong> → inefficient (unemployment, idle factories 资源未充分利用)<br>
+• <strong>OUTSIDE</strong> → unattainable with current resources<br><br>
+<strong>Shape:</strong><br>
+• <strong>Bowed out</strong> (concave) → <strong>increasing opportunity cost</strong>（机会成本递增）— resources aren't equally good at producing both goods<br>
+• <strong>Straight line</strong> → constant opportunity cost (resources equally productive)<br><br>
+<strong>What shifts PPC OUTWARD:</strong> more resources, better technology, more education, immigration (economic growth 经济增长)<br>
+<strong>Reallocation</strong> = movement ALONG the curve, NOT a shift
+</div>
+
+<h3 class="topic">1.3 Opportunity Cost 机会成本</h3>
+
+<div class="def"><strong>Opportunity Cost（机会成本）:</strong> The value of the <strong>single next-best alternative</strong> given up. <em>Not the sum of all alternatives — just the best one you sacrificed.</em></div>
+
+<div class="story"><span class="title-line">🏭 Factory Story</span>You own a pizza shop. You use your own building (could rent for $3000/mo) and your own labor (could work elsewhere for $5000/mo). Even if you make $7000 profit, your <strong>economic profit = 7000 − 3000 − 5000 = −$1000</strong>. You're actually losing money relative to your best alternative!</div>
+
+<div class="form"><strong>Opportunity Cost Formula (PPC):</strong><br>OC of 1 more Good A = (units of Good B given up) / (units of Good A gained)</div>
+
+<h3 class="topic">1.4 Comparative Advantage 比较优势</h3>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Who should specialize in what?</div>
+  <div class="csub">Compare opportunity costs — lower OC = comparative advantage</div>
+  <table>
+  <tr><th>Country</th><th>Cars per day</th><th>Phones per day</th><th>OC of 1 Car</th><th>OC of 1 Phone</th></tr>
+  <tr><td>USA</td><td>20</td><td>40</td><td>2 phones</td><td>0.5 cars</td></tr>
+  <tr><td>China</td><td>15</td><td>60</td><td>4 phones</td><td>0.25 cars</td></tr>
+  <tr><td><strong>Specializes in:</strong></td><td colspan="2"></td><td><strong>USA 🇺🇸</strong> (lower OC: 2 &lt; 4)</td><td><strong>China 🇨🇳</strong> (lower OC: 0.25 &lt; 0.5)</td></tr>
+  </table>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 1.3 — Comparative Advantage</span>
+<strong>Absolute Advantage 绝对优势:</strong> produces MORE with same resources<br>
+<strong>Comparative Advantage 比较优势:</strong> produces at LOWER OPPORTUNITY COST ← this drives trade<br><br>
+<strong>The Rule:</strong> Specialize in the good you have comparative advantage in, then trade.<br>
+<strong>Terms of Trade</strong> must fall BETWEEN the two countries' opportunity costs for both to benefit.<br><br>
+<strong>🎯 AP Trap:</strong> One party CAN have absolute advantage in both goods, but CANNOT have comparative advantage in both. If A has CA in X, B MUST have CA in Y.
+</div>
+
+<h3 class="topic">1.5 Marginal Analysis — The Most Important Tool 边际分析</h3>
+
+<div class="intuition"><span class="title-line">💡 Why this matters for EVERYTHING</span>Every single optimization in this course uses the same rule: <strong>do something until marginal benefit = marginal cost</strong>.<br>
+• Unit 2: Buy goods until MB = Price<br>
+• Unit 3: Produce until MR = MC<br>
+• Unit 5: Hire workers until MRP = MRC<br>
+It's the same idea wearing different hats!</div>
+</div>
+</div>
+
+<!-- ======================== UNIT 2 ======================== -->
+<div class="sec" id="s2">
+<div class="card">
+<h2 class="title"><span class="unit-tag">UNIT 2</span> Supply and Demand <span class="weight-tag">20–25%</span></h2>
+
+<div class="prereq"><strong>🧠 Prerequisites from Unit 1:</strong> Marginal analysis (MB = MC). Demand reflects consumers' marginal benefit; Supply reflects producers' marginal cost. Opportunity cost underlies both curves.</div>
+
+<h3 class="topic">2.1 Demand 需求</h3>
+<div class="def"><strong>Law of Demand:</strong> As price ↑, quantity demanded ↓ (ceteris paribus). Curve slopes <strong>down</strong>.<br><em>价格上升→需求量下降。</em></div>
+
+<div class="story"><span class="title-line">🏭 Real-World Story</span>Coffee goes from $3 to $5 per cup. You buy less coffee. Why? ① <strong>Substitution</strong>: you switch to tea. ② <strong>Income</strong>: $5 coffee makes you feel poorer. ③ <strong>Diminishing marginal utility</strong>: the 5th coffee just isn't as satisfying as the 1st.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Demand Curve & Shifts</div>
+  <div class="sg">
+    <label>Demand shift: <span class="sv" id="dShiftV">0</span></label>
+    <input type="range" id="dShift" min="-4" max="4" value="0" step="1" oninput="drawSD()">
+  </div>
+  <div class="sg">
+    <label>Supply shift: <span class="sv" id="sShiftV">0</span></label>
+    <input type="range" id="sShift" min="-4" max="4" value="0" step="1" oninput="drawSD()">
+  </div>
+  <div class="cc"><canvas id="sdChart"></canvas></div>
+  <p id="sdRes" style="text-align:center;font-weight:800;color:var(--brand);margin-top:.4rem"></p>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 2.1 — Demand Shifters (TRIBE)</span>
+<strong>T</strong>astes 偏好 · <strong>R</strong>elated goods (substitutes/complements 替代/互补) · <strong>I</strong>ncome (normal/inferior 正常/劣等) · <strong>B</strong>uyer expectations 预期 · <strong>E</strong>xpected # of buyers 买家数量<br><br>
+<strong>🎯 AP Trap:</strong> A change in the good's OWN price = movement ALONG the curve, <em>never</em> a shift!
+</div>
+
+<h3 class="topic">2.2 Supply 供给</h3>
+<div class="def"><strong>Law of Supply:</strong> As price ↑, quantity supplied ↑. Curve slopes <strong>up</strong>.</div>
+
+<div class="apk"><span class="title-line">📌 Supply Shifters</span>Input prices 投入品价格 · Technology 技术 · # of sellers 卖家 · Expectations 预期 · Taxes (S left) & Subsidies (S right) 税收/补贴</div>
+
+<h3 class="topic">2.3 Market Equilibrium 市场均衡</h3>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Double-Shift Rules (必背)</div>
+  <table>
+  <tr><th>Shift</th><th>P*</th><th>Q*</th></tr>
+  <tr><td>D↑ only</td><td>↑</td><td>↑</td></tr>
+  <tr><td>D↓ only</td><td>↓</td><td>↓</td></tr>
+  <tr><td>S↑ only</td><td>↓</td><td>↑</td></tr>
+  <tr><td>S↓ only</td><td>↑</td><td>↓</td></tr>
+  <tr><td>D↑ & S↑</td><td><strong>?</strong></td><td>↑</td></tr>
+  <tr><td>D↑ & S↓</td><td>↑</td><td><strong>?</strong></td></tr>
+  <tr><td>D↓ & S↑</td><td>↓</td><td><strong>?</strong></td></tr>
+  <tr><td>D↓ & S↓</td><td><strong>?</strong></td><td>↓</td></tr>
+  </table>
+</div>
+
+<h3 class="topic">2.4 Consumer & Producer Surplus 剩余</h3>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Consumer Surplus (blue) + Producer Surplus (red)</div>
+  <div class="cc"><canvas id="surpChart"></canvas></div>
+</div>
+
+<div class="intuition"><span class="title-line">💡 Intuition</span><strong>CS:</strong> You'd pay up to $10 for a pizza but only paid $7 → you "saved" $3 of happiness.<br><strong>PS:</strong> Seller would accept as low as $4 but got $7 → they "gained" $3.<br><strong>Total Surplus = CS + PS</strong> is maximized at competitive equilibrium ✅</div>
+
+<h3 class="topic">2.5 Elasticity 弹性</h3>
+<div class="form"><strong>PED = |%ΔQd / %ΔP|</strong><br>Midpoint: PED = [(Q₂−Q₁)/((Q₁+Q₂)/2)] / [(P₂−P₁)/((P₁+P₂)/2)]</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Elasticity → Total Revenue</div>
+  <div class="sg">
+    <label>Elasticity type: <span class="sv" id="eTypeV">Unit</span></label>
+    <input type="range" id="eType" min="0" max="2" value="1" step="1" oninput="drawElast()">
+  </div>
+  <div class="cc"><canvas id="elastChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 2.5 — Elasticity Categories</span>
+• |PED| > 1: <strong>Elastic 富有弹性</strong> (luxuries, many substitutes)<br>
+• |PED| = 1: <strong>Unit elastic 单位弹性</strong> (TR is maximized here!)<br>
+• |PED| < 1: <strong>Inelastic 缺乏弹性</strong> (necessities)<br>
+• |PED| = 0: Perfectly inelastic (vertical, e.g., insulin)<br>
+• |PED| = ∞: Perfectly elastic (horizontal, perfect competition firm)<br><br>
+<strong>⭐ TR Rule (必考):</strong><br>
+• Elastic: ↑P → ↓TR (降价增收)<br>
+• Inelastic: ↑P → ↑TR (涨价增收)<br>
+• Unit: ↑P → TR unchanged<br><br>
+<strong>Determinants:</strong> substitutes, necessity, time, budget share, market definition
+</div>
+
+<div class="apk"><span class="title-line">📌 Other Elasticities</span>
+<strong>XED = %ΔQ_A / %ΔP_B</strong><br>
+&nbsp;&nbsp;XED > 0: substitutes · XED < 0: complements<br>
+<strong>YED = %ΔQd / %ΔIncome</strong><br>
+&nbsp;&nbsp;YED > 0 normal (> 1 luxury) · YED < 0 inferior 劣等品<br>
+<strong>PES = %ΔQs / %ΔP</strong> — more elastic in long run
+</div>
+
+<h3 class="topic">2.6 Government Intervention 政府干预</h3>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Tax Incidence & Deadweight Loss</div>
+  <div class="sg">
+    <label>Per-unit tax: <span class="sv" id="taxV">3</span></label>
+    <input type="range" id="taxSlider" min="0" max="8" value="3" step=".5" oninput="drawTax()">
+  </div>
+  <div class="cc"><canvas id="taxChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 2.6 — Tax Incidence</span>
+• The side that's <strong>more INELASTIC</strong> bears more of the tax（弹性小的一方承担更多税负）<br>
+• Doesn't matter who's legally taxed — only elasticity matters!<br>
+• <strong>DWL = ½ × tax × ΔQ</strong> (triangle)<br>
+• Doubling tax rate → <strong>4× DWL</strong> (quadratic)<br>
+• Perfectly inelastic S or D → DWL = 0
+</div>
+
+<div class="apk"><span class="title-line">📌 CED 2.7 — Price Controls</span>
+<strong>Price Ceiling 价格上限</strong> (e.g., rent control): must be BELOW equilibrium to be binding → creates <strong>shortage</strong><br>
+<strong>Price Floor 价格下限</strong> (e.g., minimum wage): must be ABOVE equilibrium to be binding → creates <strong>surplus</strong> (in labor market = unemployment)<br>
+<strong>🎯 AP Trap:</strong> A ceiling above equilibrium is non-binding (无效); a floor below equilibrium is non-binding.
+</div>
+
+<div class="link"><strong>🔗 Next up:</strong> We've seen markets from the outside. Now let's zoom INTO a firm: how does it decide how much to produce? (Unit 3)</div>
+</div>
+</div>
+
+<!-- ======================== UNIT 3 — BIG ONE ======================== -->
+<div class="sec" id="s3">
+<div class="card">
+<h2 class="title"><span class="unit-tag">UNIT 3</span> Production, Cost & Perfect Competition <span class="weight-tag">22–27% 👑</span></h2>
+
+<div class="prereq"><strong>🧠 Prerequisites:</strong><br>
+• <strong>From Unit 1:</strong> Marginal analysis — optimal decisions happen where MB = MC. Here: produce until <strong>MR = MC</strong>.<br>
+• <strong>From Unit 2:</strong> In a competitive market, S and D set the market price. An individual firm TAKES that price as given.</div>
+
+<!-- ========== 3.1 Short Run vs Long Run ========== -->
+<h3 class="topic">3.1 Short Run vs. Long Run 短期与长期</h3>
+
+<div class="compare">
+<div class="col short">
+<h5>⏱️ Short Run 短期</h5>
+At least <strong>one input is fixed</strong> (usually capital K — factory building, heavy machines).<br>
+Only labor L varies.<br>
+<em>Example: You can hire more workers TONIGHT, but you can't build a new factory tonight.</em>
+</div>
+<div class="col long">
+<h5>📅 Long Run 长期</h5>
+<strong>All inputs variable</strong>. You can build new factories, buy more machines, change everything.<br>
+<em>Example: Over 2 years, you can double factory size.</em>
+</div>
+</div>
+
+<div class="intuition"><span class="title-line">💡 Why this distinction matters</span>In the <strong>short run</strong>, we see <em>diminishing marginal returns</em> (adding workers to a fixed factory). In the <strong>long run</strong>, we see <em>economies of scale</em> (building bigger factories). These are <strong>completely different concepts</strong> — don't mix them up!</div>
+
+<!-- ========== 3.2 Production Function ========== -->
+<h3 class="topic">3.2 Production Function — TP, MP, AP 生产函数</h3>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Pizza Shop</span>You own a pizza shop with <strong>1 oven (fixed)</strong>. You can hire workers.<br>
+• <strong>Worker 1 (alone):</strong> Does EVERYTHING — takes orders, kneads dough, bakes, delivers. Very inefficient. Makes 5 pizzas.<br>
+• <strong>Worker 2 hired:</strong> Now they specialize — one kneads, one bakes. Total jumps to 14! Worker 2 added 9.<br>
+• <strong>Worker 3:</strong> Even more specialization. Total = 27. Worker 3 added 13! (MP increasing from specialization)<br>
+• <strong>Worker 5:</strong> Shop is getting crowded. Still helps, but less than before.<br>
+• <strong>Worker 8:</strong> They're literally tripping over each other. The oven is still only ONE oven. Adding worker #8 barely helps.<br>
+• <strong>Worker 10:</strong> So crowded they're <em>decreasing</em> output! MP goes negative.
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 1: Total Product (TP) Alone</div>
+  <div class="csub">TP rises fast, then slows, then flattens, then falls. This is output as workers are added.</div>
+  <div class="cc"><canvas id="tpChart"></canvas></div>
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 2: Marginal Product (MP) Alone</div>
+  <div class="csub">MP = ΔTP / ΔL. The extra output from one more worker. Rises first (specialization), then falls (crowding), eventually negative.</div>
+  <div class="cc"><canvas id="mpChart"></canvas></div>
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 3: Average Product (AP) Alone</div>
+  <div class="csub">AP = TP / L. Output per worker on average.</div>
+  <div class="cc"><canvas id="apChart"></canvas></div>
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 4: All Three Together + 3 Stages</div>
+  <div class="csub">This is the MUST-KNOW graph for the AP exam.</div>
+  <div class="cc"><canvas id="prodAllChart"></canvas></div>
+</div>
+
+<div class="stages">
+<div class="stage s1"><span class="num">I</span>Increasing Returns<br>AP & MP rising<br><em>Keep hiring!</em></div>
+<div class="stage s2"><span class="num">II</span>Diminishing Returns<br>MP falls but MP > 0<br><em>✅ Produce here</em></div>
+<div class="stage s3"><span class="num">III</span>Negative Returns<br>MP < 0, TP falling<br><em>🚫 Never!</em></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 3.1 — MP/AP Relationships (必背!)</span>
+① <strong>MP > AP → AP rising</strong>（MP在上方拉升AP）<br>
+② <strong>MP < AP → AP falling</strong><br>
+③ <strong>MP = AP → AP at maximum</strong>（MP穿过AP最高点）<br>
+④ <strong>MP = 0 → TP at maximum</strong><br><br>
+<strong>💡 Intuition:</strong> Think of test scores. Your average is 80. You take a new test (marginal). If the new score > 80, your average rises. If < 80, it falls. If = 80, average unchanged. <em>Same for MP and AP!</em>
+</div>
+
+<div class="apk"><span class="title-line">⭐ Law of Diminishing Marginal Returns 边际报酬递减规律</span>
+In the short run, as you add more of a variable input (labor) while holding others fixed (capital), the marginal product eventually <strong>decreases</strong>.<br>
+<em>固定工厂里不断加人，边际产量最终必然下降。</em><br><br>
+This is a <strong>short-run</strong> concept. It explains why MC rises in the short run.
+</div>
+
+<!-- ========== 3.3 Cost Concepts ========== -->
+<h3 class="topic">3.3 Cost Concepts — From Production to Costs</h3>
+
+<div class="intuition"><span class="title-line">💡 Bridge from Production to Cost</span>Every production graph has a "mirror" cost graph. If workers are productive (high MP), they produce lots of output at low cost → MC is low. When MP falls → MC rises. <strong>Cost curves are just upside-down production curves.</strong></div>
+
+<h4 class="sub">🧱 The Cost Family</h4>
+<div class="form">
+<strong>TFC</strong> = Total Fixed Cost (rent, machinery — doesn't change with output)<br>
+<strong>TVC</strong> = Total Variable Cost (workers, materials — rises with output)<br>
+<strong>TC</strong> = TFC + TVC<br>
+<strong>AFC</strong> = TFC / Q (always declines as Q ↑)<br>
+<strong>AVC</strong> = TVC / Q<br>
+<strong>ATC</strong> = TC / Q = AFC + AVC<br>
+<strong>MC</strong> = ΔTC / ΔQ (extra cost of one more unit)
+</div>
+
+<!-- AFC explanation with factory example -->
+<h4 class="sub">📉 Why AFC Always Declines — The Fixed Cost "Spreading" Effect</h4>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Spreading Fixed Costs</span>Your pizza shop pays <strong>$1,000/month in rent</strong> (fixed cost) no matter what.<br>
+• Make <strong>1 pizza</strong>/month → AFC = $1,000 per pizza 😱<br>
+• Make <strong>10 pizzas</strong> → AFC = $100 per pizza<br>
+• Make <strong>100 pizzas</strong> → AFC = $10 per pizza<br>
+• Make <strong>1,000 pizzas</strong> → AFC = $1 per pizza 🎉<br>
+• Make <strong>10,000 pizzas</strong> → AFC = $0.10 per pizza<br><br>
+As you produce more, you <strong>"spread" the fixed cost over more units</strong>. AFC approaches zero but never hits it. This is why AFC always falls.<br>
+<em>这就是为什么"平均固定成本"总是下降 — 固定成本被分摊到越来越多的产品上。</em>
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 5: AFC Alone — Always Declining</div>
+  <div class="csub">AFC drops rapidly at first (going from 1 to 10 units is a huge drop), then levels off. Shape: hyperbola.</div>
+  <div class="cc"><canvas id="afcChart"></canvas></div>
+</div>
+
+<!-- AVC -->
+<h4 class="sub">📈 AVC — The U-Shape from Diminishing Returns</h4>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Why AVC falls then rises</span>Variable costs = mainly wages.<br>
+<strong>Early (Q small):</strong> Each worker produces lots (high MP from specialization). Cost per pizza from labor is LOW. AVC falls.<br>
+<strong>Later (Q large):</strong> Workers crowd each other out. MP drops. Need MORE workers per extra pizza. AVC rises.<br>
+<em>Result: AVC is U-shaped — mirror image of AP curve.</em>
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 6: AVC Alone — U-Shaped</div>
+  <div class="cc"><canvas id="avcChart"></canvas></div>
+</div>
+
+<!-- ATC -->
+<h4 class="sub">📊 ATC — Combining AFC + AVC</h4>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Why ATC is U-shaped</span>ATC = AFC + AVC. Two forces:<br>
+<strong>Force 1:</strong> AFC always falling (spreading fixed costs)<br>
+<strong>Force 2:</strong> AVC eventually rises (diminishing returns)<br><br>
+<strong>Early:</strong> AFC falling FAST > AVC rising slowly → ATC falls<br>
+<strong>Middle:</strong> AFC falls slowly = AVC rises slowly → ATC bottoms out<br>
+<strong>Late:</strong> AVC rising FAST > AFC barely falling → ATC rises<br><br>
+<em>ATC's minimum is where falling-AFC and rising-AVC forces balance.</em>
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 7: ATC = AFC + AVC</div>
+  <div class="csub">Watch how ATC is always the sum of the other two curves, vertically.</div>
+  <div class="cc"><canvas id="atcBuildChart"></canvas></div>
+</div>
+
+<!-- MC -->
+<h4 class="sub">🚀 MC — The Cost of One More Unit</h4>
+
+<div class="story"><span class="title-line">🏭 Factory Story — MC</span>MC = extra cost of ONE more pizza.<br>
+• Going from 10 → 11 pizzas when you have idle workers → cheap (low MC).<br>
+• Going from 95 → 96 pizzas when kitchen is packed → expensive (high MC).<br>
+• MC rises because of <strong>diminishing marginal returns</strong> (same reason AVC rises).
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 8: MC Alone</div>
+  <div class="csub">J-shaped: drops slightly at first (specialization), then rises steeply (diminishing returns).</div>
+  <div class="cc"><canvas id="mcChart"></canvas></div>
+</div>
+
+<!-- ALL TOGETHER -->
+<h4 class="sub">🎨 The Complete Cost Picture</h4>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 9: MC, ATC, AVC, AFC — The Big Picture</div>
+  <div class="csub">Adjust the fixed cost slider to see how it affects each curve.</div>
+  <div class="sg">
+    <label>Fixed Cost (FC): <span class="sv" id="fcV">50</span></label>
+    <input type="range" id="fcSlider" min="20" max="100" value="50" step="5" oninput="drawCost()">
+  </div>
+  <div class="cc"><canvas id="costChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">⭐⭐⭐ MC Crosses ATC & AVC at Their Minimums (MEGA-TESTED)</span>
+<strong>① MC passes through AVC's minimum point</strong><br>
+<strong>② MC passes through ATC's minimum point</strong><br>
+<strong>③ AVC minimum is LEFT of and BELOW ATC minimum</strong> (because AFC > 0)<br>
+<strong>④ MC < ATC → ATC falling; MC > ATC → ATC rising</strong><br><br>
+<strong>💡 Intuition (test score analogy again!):</strong> Your class average is 85 (ATC). Your new test score (MC) is 80. Average falls. If new score = 85, average unchanged. If 90, average rises. <em>Marginal always pulls average toward itself.</em>
+</div>
+
+<!-- Mirror relationship -->
+<h4 class="sub">🪞 The Production ↔ Cost Mirror</h4>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 10: Cost and Production are Mirror Images</div>
+  <div class="cc"><canvas id="mirrorChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 Mirror Rule</span>
+• MC = w / MP_L → When MP is at MAX, MC is at MIN<br>
+• AVC = w / AP_L → When AP is at MAX, AVC is at MIN<br>
+• Diminishing marginal returns ⇔ Rising MC
+</div>
+
+<!-- ========== 3.4 Long-Run Costs ========== -->
+<h3 class="topic">3.4 Long-Run Costs & Economies of Scale 长期成本</h3>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Growing a Business</span>Your pizza shop is thriving. You decide to go BIG.<br>
+• <strong>Small shop</strong> (1 oven): ATC₁ minimum = $8/pizza<br>
+• <strong>Medium shop</strong> (3 ovens + delivery): ATC₂ minimum = $6/pizza ← specialization, bulk flour discounts<br>
+• <strong>Huge factory</strong> (20 ovens + automation): ATC₃ minimum = $5/pizza ← machines<br>
+• <strong>Mega chain</strong> (1000 locations): ATC₄ minimum = $7/pizza ← too hard to manage!<br><br>
+<strong>LRAC = the envelope of all possible SRATCs</strong> — the lowest you could get ATC down to at each output level, given you can choose any factory size.
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 11: LRAC as the Envelope</div>
+  <div class="csub">LRAC touches the minimum of each SRATC only at specific points, not generally.</div>
+  <div class="cc"><canvas id="lracChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED Topic 3.3 — Scale Effects</span>
+<strong>Economies of Scale 规模经济</strong> (LRAC falling):<br>
+• Specialization of labor<br>
+• Bulk buying discounts<br>
+• Spreading cost of R&D, advertising<br>
+• Better technology<br><br>
+<strong>Constant Returns 规模不变:</strong> LRAC flat<br><br>
+<strong>Diseconomies of Scale 规模不经济</strong> (LRAC rising):<br>
+• Coordination problems 管理困难<br>
+• Bureaucracy 官僚主义<br>
+• Communication breakdown<br><br>
+<strong>MES (Minimum Efficient Scale):</strong> smallest Q at which LRAC is minimized
+</div>
+
+<div class="warn"><strong>⚠️ Do NOT confuse:</strong><br>
+• <strong>Diminishing Marginal Returns</strong> → SHORT-run, one input varies, explains rising MC<br>
+• <strong>Diseconomies of Scale</strong> → LONG-run, all inputs change, explains rising LRAC<br>
+两个完全不同的概念，AP常考区分！
+</div>
+
+<!-- ========== 3.5 Profit Types ========== -->
+<h3 class="topic">3.5 Types of Profit 利润类型</h3>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Accounting vs Economic</span>You quit a $60,000/year job to run your bakery.<br>
+Bakery revenue: $200,000<br>
+Explicit costs (ingredients, rent, wages): $130,000<br><br>
+<strong>Accounting profit</strong> = 200k − 130k = <strong>$70,000</strong> ✅ (tax forms see this)<br>
+<strong>Economic profit</strong> = 200k − 130k − 60k (your old salary = opportunity cost) = <strong>$10,000</strong><br><br>
+Even though you "made" $70k, you only gained $10k compared to your best alternative. <em>Economic profit is the TRUE measure of success.</em>
+</div>
+
+<div class="form"><strong>Accounting Profit</strong> = TR − Explicit Costs<br>
+<strong>Economic Profit</strong> = TR − Explicit Costs − Implicit Costs<br>
+<strong>Normal Profit</strong> = Economic Profit of ZERO (you're covering ALL costs incl. opportunity cost)
+</div>
+
+<!-- ========== 3.6 Perfect Competition ========== -->
+<h3 class="topic">3.6 Perfect Competition — The Model 完全竞争</h3>
+
+<div class="apk"><span class="title-line">📌 CED Topic 3.5 — Characteristics</span>
+① Many buyers and sellers<br>
+② <strong>Identical (homogeneous)</strong> products<br>
+③ <strong>No barriers</strong> to entry/exit<br>
+④ Perfect information<br>
+⑤ Firms are <strong>price takers</strong> → face horizontal demand curve<br>
+⑥ For the firm: <strong>P = MR = AR = D</strong>
+</div>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Wheat Farmer</span>You grow wheat. Thousands of other farmers grow identical wheat. If you try to charge even $0.01 above the market price $5 — buyers just go to another farmer. If you charge below $5, you'd lose money for no reason. So you simply ACCEPT $5. You can sell 1 bushel or 10,000 — all at $5 each. That's why your demand curve is horizontal at $5.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 12: Market vs. Individual Firm (side by side)</div>
+  <div class="cc"><canvas id="marketFirmChart"></canvas></div>
+</div>
+
+<!-- Profit max -->
+<h4 class="sub">🎯 Profit Maximization — The MR=MC Rule</h4>
+
+<div class="apk"><span class="title-line">⭐⭐⭐ The Golden Rule of All Economics</span>
+<strong>Every firm in every market structure maximizes profit where MR = MC</strong> (on the rising portion of MC).<br><em>所有市场结构下的厂商都在MR=MC处利润最大化。</em><br><br>
+Why? If MR > MC → one more unit adds more revenue than cost → keep producing.<br>If MR < MC → last unit cost more than it earned → cut back.<br>Only at MR = MC is there no reason to change.
+</div>
+
+<h4 class="sub">💰 Four Profit Cases — Play with the Price Slider!</h4>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 13: Perfect Competition Firm — All 4 Cases</div>
+  <div class="csub">Drag the slider to see how profit status changes with market price.</div>
+  <div class="sg">
+    <label>Market Price P: <span class="sv" id="pcPV">7</span></label>
+    <input type="range" id="pcPSlider" min="2" max="13" value="7" step=".5" oninput="drawPC()">
+  </div>
+  <div class="cc"><canvas id="pcChart"></canvas></div>
+  <p id="pcRes" style="text-align:center;font-weight:800;color:var(--brand);font-size:1rem;margin-top:.4rem"></p>
+</div>
+
+<div class="cases">
+<div class="case profit">
+<h5>💰 P > ATC</h5>
+<strong>Economic Profit</strong><br>
+Profit = (P − ATC) × Q<br>
+Shaded rectangle above ATC<br>
+<em>Long run: attracts entrants</em>
+</div>
+<div class="case normal">
+<h5>⚖️ P = ATC</h5>
+<strong>Normal Profit (Break-even)</strong><br>
+Econ profit = 0<br>
+Still earning opportunity cost<br>
+<em>Long-run equilibrium ✅</em>
+</div>
+<div class="case loss">
+<h5>📉 AVC < P < ATC</h5>
+<strong>Loss, but Operate</strong><br>
+Loss &lt; TFC → keep going short-run<br>
+Rectangle between P and ATC<br>
+<em>Long run: exits eventually</em>
+</div>
+<div class="case shutdown">
+<h5>🚫 P < AVC</h5>
+<strong>SHUT DOWN!</strong><br>
+Can't even cover variable costs<br>
+Better to only pay TFC<br>
+<em>Shutdown point: P = min AVC</em>
+</div>
+</div>
+
+<div class="intuition"><span class="title-line">💡 Why "loss but operate"?</span>If you shut down, you still pay TFC ($1000 rent). If you keep running and cover AVC but not all ATC, you're losing money — but less than $1000. So as long as <strong>P ≥ AVC</strong>, keep going (in the short run). Only when P drops below AVC does shutting down save money.</div>
+
+<!-- Supply curve -->
+<h4 class="sub">📈 The Firm's Supply Curve</h4>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 14: Supply Curve = MC Above AVC</div>
+  <div class="csub">The firm's supply curve is just the MC curve above the AVC minimum (because below it, firm shuts down).</div>
+  <div class="cc"><canvas id="supplyCurveChart"></canvas></div>
+</div>
+
+<!-- Long run -->
+<h4 class="sub">⏳ Long-Run Equilibrium</h4>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Entry & Exit Dynamics</span><strong>Scenario A:</strong> Pizza shops earn economic profit → new shops open → market supply ↑ → market price ↓ → profits fall to zero.<br>
+<strong>Scenario B:</strong> Pizza shops losing money → shops close → market supply ↓ → market price ↑ → losses disappear.<br><br>
+<strong>Long-run equilibrium:</strong> <em>P = MC = min ATC</em>, everyone earns normal profit, no incentive to enter or exit.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph 15: Long-Run Equilibrium (Perfect Competition)</div>
+  <div class="csub">At LR equilibrium, P = MR = MC = min ATC. Zero economic profit. Double efficiency achieved.</div>
+  <div class="cc"><canvas id="lrPCChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">🌟 Perfect Competition = Double Efficiency</span>
+<strong>① Productive Efficiency 生产效率:</strong> P = min ATC → producing at lowest cost<br>
+<strong>② Allocative Efficiency 配置效率:</strong> P = MC → society's MB = society's MC<br>
+This is the benchmark of market ideal! All other structures (Unit 4) fall short.
+</div>
+
+<div class="link"><strong>🔗 Next up:</strong> What if a firm has power to set prices (downward-sloping demand)? Welcome to Unit 4 — Imperfect Competition.</div>
+</div>
+</div>
+
+<!-- ======================== UNIT 4 ======================== -->
+<div class="sec" id="s4">
+<div class="card">
+<h2 class="title"><span class="unit-tag">UNIT 4</span> Imperfect Competition <span class="weight-tag">15–22%</span></h2>
+
+<div class="prereq"><strong>🧠 Prerequisites from Unit 3:</strong><br>
+• <strong>MR = MC</strong> is THE profit-max rule for ALL firms.<br>
+• Cost curves (MC, ATC) work the same way here.<br>
+• <strong>New difference:</strong> Imperfectly competitive firms face a <strong>downward-sloping demand curve</strong>. To sell more, they must drop price on ALL units → MR is BELOW D, not equal to it.</div>
+
+<h3 class="topic">4.1 Monopoly 垄断</h3>
+
+<div class="story"><span class="title-line">🏭 Factory Story — The Only Coffee Shop in Town</span>You own the ONLY coffee shop in a small town. To sell the 10th cup, you might drop price from $5 to $4.50. But you have to drop it for ALL cups, not just the 10th. So MR from the 10th cup isn't just $4.50 — it's $4.50 minus the $0.50 you "lost" on the other 9 cups. That's why <strong>MR < P</strong>.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Graph: Monopoly Profit Maximization</div>
+  <div class="csub">Find Q where MR = MC, go UP to D to find P, profit = (P − ATC) × Q</div>
+  <div class="cc"><canvas id="monoChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED 4.1–4.2 — Monopoly</span>
+<strong>Characteristics:</strong><br>
+① Single seller · ② No close substitutes · ③ High barriers to entry (patents, licenses, natural mono, resource control)<br><br>
+
+<strong>⭐⭐⭐ The 5-Step FRQ Monopoly Drawing:</strong>
+</div>
+
+<div class="steps">
+<div class="step">Draw downward-sloping <strong>Demand</strong></div>
+<div class="step">Draw <strong>MR</strong> below D, same intercept, TWICE the slope (if D: P = a − bQ, then MR = a − 2bQ)</div>
+<div class="step">Draw U-shaped <strong>MC and ATC</strong></div>
+<div class="step">Find Q* where <strong>MR = MC</strong></div>
+<div class="step">Go UP to <strong>demand curve</strong> to find P* (price comes from D, NOT MR!)</div>
+</div>
+
+<div class="warn"><strong>⚠️ AP Trap:</strong> A monopolist has NO supply curve. Supply curve only exists for price takers.</div>
+
+<h4 class="sub">Monopoly Inefficiency</h4>
+<div class="apk">
+• P > MC → <strong>allocative inefficiency</strong>（配置低效: 产量太少，价格太高）<br>
+• Not at min ATC → productive inefficiency<br>
+• Creates <strong>DWL</strong> = triangle between D and MC, from Q_mono to Q_competitive<br>
+• CAN earn long-run profit due to barriers
+</div>
+
+<h3 class="topic">4.2 Price Discrimination 价格歧视</h3>
+
+<div class="story"><span class="title-line">🏭 Real Examples</span>Movie theaters charge students less (3rd degree). Costco gives bulk discounts (2nd degree). Airlines charge every passenger differently (close to 1st degree!).</div>
+
+<div class="apk"><span class="title-line">📌 CED 4.3 — Price Discrimination</span>
+<strong>Requirements:</strong> ① Market power ② Can separate consumers ③ No resale<br><br>
+<strong>1st degree (Perfect):</strong> Every consumer charged max WTP → captures ALL CS → but <strong>DWL = 0</strong>, allocatively efficient!<br>
+<strong>2nd degree:</strong> Different prices per quantity (bulk discount)<br>
+<strong>3rd degree:</strong> Different prices per group — charge MORE to inelastic group
+</div>
+
+<h3 class="topic">4.3 Natural Monopoly 自然垄断</h3>
+
+<div class="story"><span class="title-line">🏭 Real Example — Water Utility</span>Installing water pipes in a city costs billions. Once built, serving more customers costs almost nothing. One company can serve everyone cheaper than two competing companies laying duplicate pipes. That's a natural monopoly.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Natural Monopoly: LRAC still falling at market demand</div>
+  <div class="cc"><canvas id="natMonoChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 Regulation of Natural Monopoly</span>
+• <strong>P = MC (socially optimal)</strong>: allocatively efficient but firm loses money (P < ATC) → needs subsidy<br>
+• <strong>P = ATC (fair return)</strong>: firm breaks even, some DWL remains
+</div>
+
+<h3 class="topic">4.4 Monopolistic Competition 垄断竞争</h3>
+
+<div class="story"><span class="title-line">🏭 Real Example — Restaurants</span>Every town has 50 restaurants. Each is similar but different (brand, menu, location). You have SOME loyalty to your favorite, so they have a little pricing power. But if you price too high, I'll go to the one next door.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Monopolistic Competition — Short Run (profit) vs Long Run (zero profit)</div>
+  <div class="cc"><canvas id="mcompChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED 4.5 — Monopolistic Competition</span>
+<strong>Characteristics:</strong> Many firms · differentiated products · low barriers<br><br>
+<strong>Short run:</strong> Looks like monopoly — can earn profit/loss<br>
+<strong>⭐ Long run:</strong> Free entry → demand for each firm shifts LEFT → profit falls to zero<br>
+LR equilibrium: <strong>P = ATC</strong>, but <strong>P > MC</strong> AND <strong>ATC > min ATC</strong><br>
+→ Allocatively inefficient AND has <strong>excess capacity</strong> 过剩产能<br>
+Trade-off: you GAIN product variety 产品多样性
+</div>
+
+<table>
+<tr><th></th><th>Perfect Comp. LR</th><th>Monop. Comp. LR</th></tr>
+<tr><td>Econ Profit</td><td>0</td><td>0</td></tr>
+<tr><td>P vs MC</td><td>P = MC ✅</td><td>P > MC ❌</td></tr>
+<tr><td>P vs min ATC</td><td>P = min ATC ✅</td><td>P > min ATC ❌</td></tr>
+<tr><td>Demand</td><td>Horizontal</td><td>Downward sloping</td></tr>
+<tr><td>Trade-off</td><td>—</td><td>Variety 多样性</td></tr>
+</table>
+
+<h3 class="topic">4.5 Oligopoly & Game Theory 寡头与博弈论</h3>
+
+<div class="story"><span class="title-line">🏭 Real Example — Coke vs Pepsi</span>Just a few dominant players. Each one's price decision depends on what the other will do. That's <strong>mutual interdependence</strong>. Welcome to game theory.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Prisoner's Dilemma — Classic Payoff Matrix</div>
+  <table>
+  <tr><th colspan="2" rowspan="2"></th><th colspan="2">Firm B</th></tr>
+  <tr><th>Cooperate (high price)</th><th>Defect (low price)</th></tr>
+  <tr><th rowspan="2">Firm A</th><td>Cooperate</td><td style="background:#d4f4e8">A: 50, B: 50</td><td style="background:#fee2e4">A: 10, B: 70</td></tr>
+  <tr><td>Defect</td><td style="background:#fee2e4">A: 70, B: 10</td><td style="background:#fef2c9">A: 30, B: 30 ★</td></tr>
+  </table>
+  <p style="font-size:.82rem;color:var(--ink3)">★ Nash Equilibrium: both defect. Even though (Cooperate, Cooperate) is better for both!</p>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED 4.6–4.7 — Game Theory</span>
+<strong>Nash Equilibrium 纳什均衡:</strong> No player can improve by unilaterally changing strategy（给定对方选择，没人想单独改变）<br>
+<strong>Dominant Strategy 占优策略:</strong> Best choice regardless of opponent<br><br>
+<strong>Solution method (FRQ):</strong><br>
+1. For each player, underline best response given each opponent choice<br>
+2. Cell with BOTH underlines = Nash Equilibrium<br>
+3. If same strategy is always best for a player → dominant strategy<br><br>
+<strong>Prisoner's Dilemma Lesson:</strong> Individual rationality → collective irrationality. Explains why <strong>cartels break down</strong> (OPEC cheating).
+</div>
+
+<h3 class="topic">4.6 All Four Structures Compared</h3>
+<table>
+<tr><th>Feature</th><th>PC</th><th>Mono. Comp.</th><th>Oligopoly</th><th>Monopoly</th></tr>
+<tr><td># Firms</td><td>Very many</td><td>Many</td><td>Few</td><td>One</td></tr>
+<tr><td>Product</td><td>Identical</td><td>Differentiated</td><td>Either</td><td>Unique</td></tr>
+<tr><td>Barriers</td><td>None</td><td>Low</td><td>High</td><td>Very High</td></tr>
+<tr><td>Price Power</td><td>None</td><td>Some</td><td>A lot</td><td>Full</td></tr>
+<tr><td>LR Profit</td><td>0</td><td>0</td><td>Possible</td><td>Possible</td></tr>
+<tr><td>Alloc. Eff.</td><td>✅ P=MC</td><td>❌ P>MC</td><td>❌</td><td>❌</td></tr>
+</table>
+
+<div class="link"><strong>🔗 Next up:</strong> So far, firms SELL stuff. But they also BUY inputs (labor). Unit 5 flips perspective.</div>
+</div>
+</div>
+
+<!-- ======================== UNIT 5 ======================== -->
+<div class="sec" id="s5">
+<div class="card">
+<h2 class="title"><span class="unit-tag">UNIT 5</span> Factor Markets 要素市场 <span class="weight-tag">10–13%</span></h2>
+
+<div class="prereq"><strong>🧠 Prerequisites:</strong><br>
+• <strong>Unit 1:</strong> Marginal analysis (MB = MC).<br>
+• <strong>Unit 3:</strong> Marginal Product (MP) — each worker's extra output. <em>Diminishing marginal returns</em> means MP eventually falls.<br>
+• <strong>Units 3-4:</strong> MR = MC rule. Now we translate: the "revenue" from one more worker is <strong>MRP</strong>, the "cost" is the wage (<strong>MRC</strong>).<br>
+• <strong>Unit 4:</strong> Monopoly = single SELLER. Here: Monopsony = single BUYER of labor.</div>
+
+<h3 class="topic">5.1 Derived Demand 派生需求</h3>
+
+<div class="story"><span class="title-line">🏭 Factory Story</span>Why does anyone want to hire auto workers? Not because auto workers are fun — because PEOPLE WANT CARS. If demand for cars falls, demand for auto workers falls too. Labor demand is <strong>derived from</strong> product demand.</div>
+
+<h3 class="topic">5.2 MRP and MRC</h3>
+
+<div class="form">
+<strong>MRP (Marginal Revenue Product) 边际收益产品:</strong><br>
+MRP = MP × MR<br>
+In perfectly competitive output market: MRP = MP × P<br><br>
+<strong>MRC (Marginal Resource Cost) 边际资源成本:</strong><br>
+Competitive labor market: MRC = Wage (constant)<br>
+Monopsony: MRC > Wage (and rising)
+</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 MRP Curve = Labor Demand Curve</div>
+  <div class="cc"><canvas id="mrpChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">⭐⭐⭐ Hiring Rule</span>
+Hire workers until <strong>MRP = MRC</strong><br>
+In competitive labor market: hire until <strong>MRP = Wage</strong><br><br>
+MRP slopes DOWN because of <strong>diminishing marginal returns</strong> (MP ↓ as L ↑).<br>
+<strong>The MRP curve IS the firm's demand for labor.</strong>
+</div>
+
+<h3 class="topic">5.3 Competitive Labor Market 竞争性劳动市场</h3>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Market (S&D) + Individual Firm's Wage Line</div>
+  <div class="cc"><canvas id="labMktChart"></canvas></div>
+</div>
+
+<h3 class="topic">5.4 Monopsony 买方垄断</h3>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Small Town Hospital</span>You're the only hospital in a rural town. If you want to hire one more nurse, you have to offer a higher wage. But you have to pay that higher wage to ALL current nurses too (fairness, union rules). So the COST of one more nurse = her wage + raise × (all other nurses). That's why <strong>MRC > wage</strong> and rises steeply.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Monopsony — MRC above Supply</div>
+  <div class="csub">Hires where MRP = MRC → then finds wage on the SUPPLY curve (not MRC!)</div>
+  <div class="cc"><canvas id="monopsChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED 5.4 — Monopsony Outcome</span>
+• Hires <strong>fewer workers</strong> and pays <strong>lower wage</strong> than competitive market<br>
+• Creates DWL<br><br>
+<strong>⭐ Minimum wage in monopsony:</strong> A minimum wage above monopsony wage but below competitive wage can INCREASE BOTH employment AND wages! (Opposite of competitive labor market)
+</div>
+
+<div class="link"><strong>🔗 Next up:</strong> Markets sometimes fail — pollution, public goods. Unit 6 covers when and how government intervention helps.</div>
+</div>
+</div>
+
+<!-- ======================== UNIT 6 ======================== -->
+<div class="sec" id="s6">
+<div class="card">
+<h2 class="title"><span class="unit-tag">UNIT 6</span> Market Failure & Government <span class="weight-tag">8–13%</span></h2>
+
+<div class="prereq"><strong>🧠 Prerequisites:</strong><br>
+• <strong>Unit 2:</strong> Supply = private MC; Demand = private MB. Total surplus maximized at competitive equilibrium.<br>
+• <strong>Unit 3:</strong> Allocative efficiency means P = MC (MB = MC for society). Market failure = when this breaks.</div>
+
+<h3 class="topic">6.1 Externalities 外部性</h3>
+
+<div class="story"><span class="title-line">🏭 Factory Story — Pollution</span>A factory makes $10 profit per widget (private). But each widget also creates $4 of pollution that harms nearby residents (external cost). Society's true cost = $10 + $4 = $14. The factory IGNORES the $4 cost → produces too much.</div>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Externalities — Negative vs Positive</div>
+  <div class="sg">
+    <label>Type: <span class="sv" id="extTypeV">Negative</span></label>
+    <input type="range" id="extType" min="0" max="1" value="0" step="1" oninput="drawExt()">
+  </div>
+  <div class="cc"><canvas id="extChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED 6.1 — Externalities</span>
+<strong>Negative Externality 负外部性 (pollution, smoking):</strong><br>
+SMC > PMC → market overproduces → DWL<br>
+<strong>Fix:</strong> Pigouvian tax = external cost → shifts S left to SMC<br><br>
+<strong>Positive Externality 正外部性 (education, vaccines):</strong><br>
+SMB > PMB → market underproduces → DWL<br>
+<strong>Fix:</strong> Subsidy → shifts D right to SMB<br><br>
+<strong>Coase Theorem 科斯定理:</strong> If property rights clear and transaction costs low, private negotiation can solve externalities regardless of initial rights.
+</div>
+
+<h3 class="topic">6.2 Public Goods 公共品</h3>
+
+<table>
+<tr><th></th><th>Rival</th><th>Non-rival</th></tr>
+<tr><td><strong>Excludable</strong></td><td>Private good 私人品<br>(pizza, clothes)</td><td>Club good 俱乐部品<br>(Netflix)</td></tr>
+<tr><td><strong>Non-excludable</strong></td><td>Common resource 公共资源<br>(ocean fish)</td><td>Public good 纯公共品<br>(national defense, streetlights)</td></tr>
+</table>
+
+<div class="apk"><span class="title-line">📌 CED 6.3 — Public Goods</span>
+<strong>Two features:</strong> Non-rival (my use doesn't reduce yours) + Non-excludable (can't prevent non-payers)<br>
+<strong>Free-Rider Problem 搭便车:</strong> Everyone waits for someone else to pay → market underprovides → government must step in<br><br>
+<strong>Tragedy of the Commons 公地悲剧:</strong> Rival + Non-excludable → overuse (overfishing, deforestation). Solutions: property rights, quotas, taxes.
+</div>
+
+<h3 class="topic">6.3 Income Inequality</h3>
+
+<div class="chart-card">
+  <div class="ctitle">📊 Lorenz Curve — Measuring Inequality</div>
+  <div class="cc"><canvas id="lorenzChart"></canvas></div>
+</div>
+
+<div class="apk"><span class="title-line">📌 CED 6.4</span>
+<strong>Lorenz Curve:</strong> farther from 45° line = more unequal<br>
+<strong>Gini Coefficient = </strong> area between curve and line / triangle (0 = perfect equality, 1 = perfect inequality)<br>
+<strong>Tax types:</strong> Progressive (rich pay higher %) · Regressive · Proportional
+</div>
+
+<div class="link"><strong>🎓 Full Circle:</strong> Scarcity → Markets → Firms → Market power → Input markets → Failures. The AP exam tests how these connect. Good luck! 🚀</div>
+</div>
+</div>
+
+</div><!-- wrap -->
+
+<div style="text-align:center;padding:2rem;color:var(--ink3);font-size:.82rem">
+AP Microeconomics · Interactive · Aligned with College Board CED · Factory stories 🏭 · One graph per concept 📊
+</div>
+
+<script>
+const COLORS={
+  blue:'#118ab2',brand:'#ff6b35',brand2:'#f7931e',green:'#06d6a0',
+  purple:'#9d4edd',pink:'#ef476f',yellow:'#ffd166',gray:'#94a3b8'
+};
+let C={};
+function kill(id){if(C[id]){C[id].destroy();delete C[id]}}
+function go(i){
+  document.querySelectorAll('.sec').forEach((s,j)=>s.classList.toggle('on',j===i));
+  document.querySelectorAll('.nb').forEach((b,j)=>b.classList.toggle('on',j===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initAll,80);
+}
+
+// ===== UNIT 1 =====
+function drawPPC(){
+  const t=+document.getElementById('techSlider').value;
+  document.getElementById('techVal').textContent=t;
+  const R=10+t;
+  const cur=[];
+  for(let x=0;x<=R;x+=.2)cur.push({x,y:Math.sqrt(Math.max(0,R*R-x*x))});
+  const base=[];for(let x=0;x<=10;x+=.2)base.push({x,y:Math.sqrt(Math.max(0,100-x*x))});
+  kill('ppcChart');
+  C['ppcChart']=new Chart(document.getElementById('ppcChart'),{type:'scatter',data:{datasets:[
+    {label:'Original PPC',data:base,showLine:true,borderColor:COLORS.gray,borderWidth:2,pointRadius:0,borderDash:[5,5]},
+    {label:'Current PPC',data:cur,showLine:true,borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'Efficient ✅',data:[{x:7,y:Math.sqrt(Math.max(0,R*R-49))}],pointRadius:8,pointBackgroundColor:COLORS.green},
+    {label:'Inefficient ❌',data:[{x:3,y:3}],pointRadius:8,pointBackgroundColor:COLORS.pink,pointStyle:'crossRot'},
+    {label:'Impossible 🚫',data:[{x:R-1,y:R-1}],pointRadius:8,pointBackgroundColor:COLORS.gray}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'🚗 Cars'},min:0,max:16},y:{title:{display:true,text:'💻 Computers'},min:0,max:12}}}});
+}
+
+// ===== UNIT 2 =====
+function drawSD(){
+  const ds=+document.getElementById('dShift').value,ss=+document.getElementById('sShift').value;
+  document.getElementById('dShiftV').textContent=ds>0?`+${ds} (right)`:ds<0?`${ds} (left)`:'0';
+  document.getElementById('sShiftV').textContent=ss>0?`+${ss} (right)`:ss<0?`${ss} (left)`:'0';
+  const q=[];for(let i=0;i<=12;i+=.5)q.push(i);
+  const dem=q.map(x=>12-(x-ds)),sup=q.map(x=>2+(x-ss));
+  const eqQ=(10+ds-ss)/2,eqP=12-eqQ+ds;
+  kill('sdChart');
+  C['sdChart']=new Chart(document.getElementById('sdChart'),{type:'line',data:{labels:q,datasets:[
+    {label:'Demand',data:dem,borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'Supply',data:sup,borderColor:COLORS.pink,borderWidth:3,pointRadius:0},
+    {label:'Equilibrium',data:q.map(x=>Math.abs(x-eqQ)<.3?eqP:null),borderColor:COLORS.green,pointRadius:9,pointBackgroundColor:COLORS.green,showLine:false}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'},min:0,max:12},y:{title:{display:true,text:'Price'},min:0,max:15}}}});
+  document.getElementById('sdRes').textContent=`P* = ${eqP.toFixed(1)}  Q* = ${eqQ.toFixed(1)}`;
+}
+
+function drawSurp(){
+  const q=[];for(let i=0;i<=10;i+=.5)q.push(i);
+  kill('surpChart');
+  C['surpChart']=new Chart(document.getElementById('surpChart'),{type:'line',data:{labels:q.map(x=>x.toFixed(1)),datasets:[
+    {label:'Demand (MB)',data:q.map(x=>10-x),borderColor:COLORS.blue,borderWidth:3,pointRadius:0,fill:{target:1,above:'rgba(17,138,178,.15)'}},
+    {label:'Supply (MC)',data:q.map(x=>1+.8*x),borderColor:COLORS.pink,borderWidth:3,pointRadius:0,fill:{target:0,above:'rgba(239,71,111,.15)'}}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'Price'},min:0,max:12}}}});
+}
+
+function drawElast(){
+  const t=+document.getElementById('eType').value;
+  const names=['Inelastic |E|<1','Unit |E|=1','Elastic |E|>1'];
+  document.getElementById('eTypeV').textContent=names[t];
+  const slopes=[.5,1,2],sl=slopes[t];
+  const p=[];for(let i=0;i<=10;i+=.5)p.push(i);
+  const qs=p.map(x=>Math.max(0,(10-x)/sl));
+  kill('elastChart');
+  C['elastChart']=new Chart(document.getElementById('elastChart'),{type:'line',data:{labels:qs.map(x=>x.toFixed(1)),datasets:[
+    {label:'Demand',data:p,borderColor:COLORS.blue,borderWidth:3,pointRadius:0,yAxisID:'y'},
+    {label:'Total Revenue',data:p.map((x,i)=>x*qs[i]),borderColor:COLORS.brand,borderWidth:3,pointRadius:0,yAxisID:'y1',borderDash:[5,5]}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Q'}},y:{position:'left',title:{display:true,text:'P'},min:0},y1:{position:'right',title:{display:true,text:'TR'},min:0,grid:{drawOnChartArea:false}}}}});
+}
+
+function drawTax(){
+  const t=+document.getElementById('taxSlider').value;
+  document.getElementById('taxV').textContent=t;
+  const q=[];for(let i=0;i<=10;i+=.5)q.push(i);
+  const D=q.map(x=>10-x),S=q.map(x=>1+.8*x),St=q.map(x=>1+.8*x+t);
+  const qT=(9-t)/1.8,pB=10-qT,pS=pB-t,dwl=.5*t*(5-qT);
+  kill('taxChart');
+  C['taxChart']=new Chart(document.getElementById('taxChart'),{type:'line',data:{labels:q.map(x=>x.toFixed(1)),datasets:[
+    {label:'Demand',data:D,borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'Supply',data:S,borderColor:COLORS.green,borderWidth:3,pointRadius:0},
+    {label:'Supply + Tax',data:St,borderColor:COLORS.pink,borderWidth:3,pointRadius:0,borderDash:[6,4]}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:`Buyer pays $${pB.toFixed(1)} · Seller gets $${pS.toFixed(1)} · DWL ≈ ${dwl.toFixed(1)}`,font:{size:13}}},scales:{x:{title:{display:true,text:'Q'}},y:{title:{display:true,text:'P'},min:0,max:14}}}});
+}
+
+// ===== UNIT 3 =====
+const L=[0,1,2,3,4,5,6,7,8,9,10];
+const TP=[0,5,14,27,36,43,48,50,50,48,44];
+const MP=L.map((l,i)=>i===0?0:TP[i]-TP[i-1]);
+const AP=L.map((l,i)=>i===0?0:TP[i]/l);
+
+function drawTP(){
+  kill('tpChart');
+  C['tpChart']=new Chart(document.getElementById('tpChart'),{type:'line',data:{labels:L,datasets:[
+    {label:'Total Product (TP)',data:TP,borderColor:COLORS.blue,borderWidth:3,pointRadius:4,backgroundColor:'rgba(17,138,178,.1)',fill:true,tension:.35}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Labor (# workers)'}},y:{title:{display:true,text:'Total Output (pizzas)'},min:0}}}});
+}
+function drawMP(){
+  kill('mpChart');
+  C['mpChart']=new Chart(document.getElementById('mpChart'),{type:'line',data:{labels:L,datasets:[
+    {label:'Marginal Product (MP)',data:MP,borderColor:COLORS.pink,borderWidth:3,pointRadius:4,backgroundColor:'rgba(239,71,111,.1)',fill:true,tension:.35}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Labor'}},y:{title:{display:true,text:'Δ Output / Δ Labor'}}}}});
+}
+function drawAP(){
+  kill('apChart');
+  C['apChart']=new Chart(document.getElementById('apChart'),{type:'line',data:{labels:L,datasets:[
+    {label:'Average Product (AP)',data:AP,borderColor:COLORS.green,borderWidth:3,pointRadius:4,backgroundColor:'rgba(6,214,160,.1)',fill:true,tension:.35}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Labor'}},y:{title:{display:true,text:'Output / Labor'}}}}});
+}
+function drawProdAll(){
+  kill('prodAllChart');
+  C['prodAllChart']=new Chart(document.getElementById('prodAllChart'),{type:'line',data:{labels:L,datasets:[
+    {label:'TP',data:TP,borderColor:COLORS.blue,borderWidth:3,pointRadius:3,tension:.3,yAxisID:'y'},
+    {label:'MP',data:MP,borderColor:COLORS.pink,borderWidth:3,pointRadius:3,tension:.3,yAxisID:'y1'},
+    {label:'AP',data:AP,borderColor:COLORS.green,borderWidth:3,pointRadius:3,tension:.3,yAxisID:'y1'}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Labor (L)'}},y:{position:'left',title:{display:true,text:'TP'},min:0},y1:{position:'right',title:{display:true,text:'MP / AP'},min:-5,grid:{drawOnChartArea:false}}}}});
+}
+
+function drawAFC(){
+  const Q=[];for(let q=1;q<=12;q+=.5)Q.push(q);
+  const FC=50;
+  kill('afcChart');
+  C['afcChart']=new Chart(document.getElementById('afcChart'),{type:'line',data:{labels:Q.map(q=>q.toFixed(1)),datasets:[
+    {label:'AFC = FC/Q',data:Q.map(q=>FC/q),borderColor:COLORS.gray,borderWidth:3,pointRadius:0,tension:.4,backgroundColor:'rgba(148,163,184,.15)',fill:true}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:'Fixed Cost = $50 — spread over more units → AFC falls',font:{size:12}}},scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'AFC ($)'},min:0,max:55}}}});
+}
+
+function drawAVC(){
+  const Q=[1,2,3,4,5,6,7,8,9,10];
+  const TVC=Q.map(q=>.5*q*q*q-5*q*q+25*q);
+  kill('avcChart');
+  C['avcChart']=new Chart(document.getElementById('avcChart'),{type:'line',data:{labels:Q,datasets:[
+    {label:'AVC = TVC/Q',data:Q.map((q,i)=>TVC[i]/q),borderColor:COLORS.green,borderWidth:3,pointRadius:4,tension:.3,backgroundColor:'rgba(6,214,160,.1)',fill:true}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'AVC ($)'},min:0}}}});
+}
+
+function drawATCBuild(){
+  const Q=[1,2,3,4,5,6,7,8,9,10];
+  const FC=50;
+  const TVC=Q.map(q=>.5*q*q*q-5*q*q+25*q);
+  const AFC=Q.map(q=>FC/q);
+  const AVC=Q.map((q,i)=>TVC[i]/q);
+  const ATC=Q.map((q,i)=>AFC[i]+AVC[i]);
+  kill('atcBuildChart');
+  C['atcBuildChart']=new Chart(document.getElementById('atcBuildChart'),{type:'line',data:{labels:Q,datasets:[
+    {label:'AFC (falling)',data:AFC,borderColor:COLORS.gray,borderWidth:2,pointRadius:3,tension:.3,borderDash:[5,5]},
+    {label:'AVC (U-shaped)',data:AVC,borderColor:COLORS.green,borderWidth:3,pointRadius:3,tension:.3},
+    {label:'ATC = AFC + AVC',data:ATC,borderColor:COLORS.blue,borderWidth:4,pointRadius:4,tension:.3}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'$ per unit'},min:0,max:80}}}});
+}
+
+function drawMC(){
+  const Q=[1,2,3,4,5,6,7,8,9,10];
+  const TVC=Q.map(q=>.5*q*q*q-5*q*q+25*q);
+  const MC=Q.map((q,i)=>i===0?TVC[0]:TVC[i]-TVC[i-1]);
+  kill('mcChart');
+  C['mcChart']=new Chart(document.getElementById('mcChart'),{type:'line',data:{labels:Q,datasets:[
+    {label:'MC = ΔTC/ΔQ',data:MC,borderColor:COLORS.pink,borderWidth:3,pointRadius:4,tension:.3,backgroundColor:'rgba(239,71,111,.1)',fill:true}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'MC ($)'},min:0}}}});
+}
+
+function drawCost(){
+  const FC=+document.getElementById('fcSlider').value;
+  document.getElementById('fcV').textContent=FC;
+  const Q=[1,2,3,4,5,6,7,8,9,10];
+  const TVC=Q.map(q=>.5*q*q*q-5*q*q+25*q);
+  const MC=Q.map((q,i)=>i===0?TVC[0]:TVC[i]-TVC[i-1]);
+  const AVC=Q.map((q,i)=>TVC[i]/q);
+  const ATC=Q.map((q,i)=>(TVC[i]+FC)/q);
+  const AFC=Q.map(q=>FC/q);
+  kill('costChart');
+  C['costChart']=new Chart(document.getElementById('costChart'),{type:'line',data:{labels:Q,datasets:[
+    {label:'MC',data:MC,borderColor:COLORS.pink,borderWidth:3,pointRadius:3,tension:.3},
+    {label:'ATC',data:ATC,borderColor:COLORS.blue,borderWidth:3,pointRadius:3,tension:.3},
+    {label:'AVC',data:AVC,borderColor:COLORS.green,borderWidth:3,pointRadius:3,tension:.3},
+    {label:'AFC',data:AFC,borderColor:COLORS.gray,borderWidth:2,pointRadius:2,tension:.3,borderDash:[5,5]}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'$ per unit'},min:0,max:80}}}});
+}
+
+function drawMirror(){
+  const xs=[1,2,3,4,5,6,7,8,9,10];
+  const mpMirror=[5,9,13,9,7,5,2,0,-2,-4];
+  const mcMirror=[5,3.5,2.5,3.5,4.5,6,9,13,18,25];
+  kill('mirrorChart');
+  C['mirrorChart']=new Chart(document.getElementById('mirrorChart'),{type:'line',data:{labels:xs,datasets:[
+    {label:'MP (top — production side)',data:mpMirror,borderColor:COLORS.blue,borderWidth:3,pointRadius:3,tension:.3,yAxisID:'y'},
+    {label:'MC (bottom — cost side, mirror image)',data:mcMirror,borderColor:COLORS.pink,borderWidth:3,pointRadius:3,tension:.3,yAxisID:'y1'}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:'When MP rises, MC falls. When MP falls, MC rises. Mirror!',font:{size:12}}},scales:{x:{title:{display:true,text:'Labor / Output'}},y:{position:'left',title:{display:true,text:'MP'}},y1:{position:'right',title:{display:true,text:'MC'},grid:{drawOnChartArea:false}}}}});
+}
+
+function drawLRAC(){
+  const Q=[];for(let q=1;q<=20;q+=.5)Q.push(q);
+  const s1=Q.map(q=>.8*(q-4)**2+10),s2=Q.map(q=>.5*(q-8)**2+7),s3=Q.map(q=>.4*(q-13)**2+6);
+  const lac=Q.map((q,i)=>Math.min(s1[i],s2[i],s3[i]));
+  kill('lracChart');
+  C['lracChart']=new Chart(document.getElementById('lracChart'),{type:'line',data:{labels:Q.map(q=>q.toFixed(1)),datasets:[
+    {label:'SRATC₁ (small shop)',data:s1,borderColor:'#a7c5eb',borderWidth:2,pointRadius:0,tension:.3,borderDash:[4,4]},
+    {label:'SRATC₂ (medium)',data:s2,borderColor:'#c9a7eb',borderWidth:2,pointRadius:0,tension:.3,borderDash:[4,4]},
+    {label:'SRATC₃ (large factory)',data:s3,borderColor:'#ebb5a7',borderWidth:2,pointRadius:0,tension:.3,borderDash:[4,4]},
+    {label:'LRAC (envelope)',data:lac,borderColor:COLORS.brand,borderWidth:4,pointRadius:0,tension:.3}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'Avg Cost'},min:0,max:40}}}});
+}
+
+function drawMarketFirm(){
+  const Q=[];for(let q=0;q<=10;q+=.5)Q.push(q);
+  kill('marketFirmChart');
+  C['marketFirmChart']=new Chart(document.getElementById('marketFirmChart'),{type:'line',data:{labels:Q.map(q=>q.toFixed(1)),datasets:[
+    {label:'MARKET Demand',data:Q.map(x=>10-x),borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'MARKET Supply',data:Q.map(x=>1+.8*x),borderColor:COLORS.pink,borderWidth:3,pointRadius:0},
+    {label:'Market Price = $5 = Firm D = MR',data:Array(Q.length).fill(5),borderColor:COLORS.green,borderWidth:3,pointRadius:0,borderDash:[8,4]}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:'Market sets P=$5, firm takes it — horizontal line',font:{size:12}}},scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'Price'},min:0,max:12}}}});
+}
+
+function drawPC(){
+  const P=+document.getElementById('pcPSlider').value;
+  document.getElementById('pcPV').textContent=P;
+  const Q=[1,2,3,4,5,6,7,8,9,10];
+  const MC=Q.map(q=>.3*q*q-2*q+8);
+  const ATC=Q.map(q=>.15*q*q-1.5*q+10+20/q);
+  const AVC=Q.map(q=>.15*q*q-1.5*q+6);
+  kill('pcChart');
+  C['pcChart']=new Chart(document.getElementById('pcChart'),{type:'line',data:{labels:Q,datasets:[
+    {label:'MC',data:MC,borderColor:COLORS.pink,borderWidth:3,pointRadius:3,tension:.3},
+    {label:'ATC',data:ATC,borderColor:COLORS.blue,borderWidth:3,pointRadius:3,tension:.3},
+    {label:'AVC',data:AVC,borderColor:COLORS.green,borderWidth:2,pointRadius:2,tension:.3,borderDash:[4,4]},
+    {label:`P = MR = $${P}`,data:Array(10).fill(P),borderColor:COLORS.brand,borderWidth:3,pointRadius:0,borderDash:[8,4]}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'$'},min:0,max:20}}}});
+  const minAVC=Math.min(...AVC),minATC=Math.min(...ATC);
+  let status='';
+  if(P>minATC+.5)status='💰 P > ATC → Economic Profit!';
+  else if(P>minATC-.5)status='⚖️ P ≈ ATC → Normal profit (breakeven)';
+  else if(P>minAVC)status='📉 AVC < P < ATC → Loss, but keep operating';
+  else status='🚫 P < AVC → SHUT DOWN';
+  document.getElementById('pcRes').textContent=status;
+}
+
+function drawSupplyCurve(){
+  const Q=[1,2,3,4,5,6,7,8,9,10];
+  const MC=Q.map(q=>.3*q*q-2*q+8);
+  const AVC=Q.map(q=>.15*q*q-1.5*q+6);
+  const minAVCidx=AVC.indexOf(Math.min(...AVC));
+  const supply=MC.map((m,i)=>i>=minAVCidx?m:null);
+  kill('supplyCurveChart');
+  C['supplyCurveChart']=new Chart(document.getElementById('supplyCurveChart'),{type:'line',data:{labels:Q,datasets:[
+    {label:'MC (full curve, light)',data:MC,borderColor:'#f3c6d0',borderWidth:2,pointRadius:2,tension:.3,borderDash:[4,4]},
+    {label:'Supply Curve = MC above AVC min',data:supply,borderColor:COLORS.pink,borderWidth:4,pointRadius:4,tension:.3},
+    {label:'AVC',data:AVC,borderColor:COLORS.green,borderWidth:2,pointRadius:0,tension:.3,borderDash:[5,5]}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'$'},min:0,max:20}}}});
+}
+
+function drawLRPC(){
+  const Q=[1,2,3,4,5,6,7,8,9,10];
+  const MC=Q.map(q=>.3*q*q-2*q+8);
+  const ATC=Q.map(q=>.15*q*q-1.5*q+10+20/q);
+  const minATC=Math.min(...ATC);
+  kill('lrPCChart');
+  C['lrPCChart']=new Chart(document.getElementById('lrPCChart'),{type:'line',data:{labels:Q,datasets:[
+    {label:'MC',data:MC,borderColor:COLORS.pink,borderWidth:3,pointRadius:3,tension:.3},
+    {label:'ATC',data:ATC,borderColor:COLORS.blue,borderWidth:3,pointRadius:3,tension:.3},
+    {label:`P = MR = MC = min ATC = $${minATC.toFixed(1)}`,data:Array(10).fill(minATC),borderColor:COLORS.green,borderWidth:3,pointRadius:0,borderDash:[8,4]}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:'Long-run equilibrium: Zero profit, double efficiency',font:{size:12}}},scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'$'},min:0,max:20}}}});
+}
+
+// ===== UNIT 4 =====
+function drawMono(){
+  const Q=[];for(let q=0;q<=10;q+=.5)Q.push(q);
+  kill('monoChart');
+  C['monoChart']=new Chart(document.getElementById('monoChart'),{type:'line',data:{labels:Q.map(q=>q.toFixed(1)),datasets:[
+    {label:'Demand (AR)',data:Q.map(q=>12-q),borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'MR',data:Q.map(q=>12-2*q),borderColor:COLORS.purple,borderWidth:3,pointRadius:0,borderDash:[6,4]},
+    {label:'MC',data:Q.map(q=>.2*q*q+1),borderColor:COLORS.pink,borderWidth:3,pointRadius:0,tension:.3},
+    {label:'ATC',data:Q.map(q=>q>0?.1*q*q-.5*q+5+8/q:null),borderColor:COLORS.green,borderWidth:2,pointRadius:0,tension:.3,borderDash:[4,4]}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Quantity'}},y:{title:{display:true,text:'$'},min:-5,max:15}}}});
+}
+
+function drawNatMono(){
+  const Q=[];for(let q=1;q<=20;q+=.5)Q.push(q);
+  const ATC=Q.map(q=>4+100/q);
+  const MC=Q.map(q=>3);
+  const D=Q.map(q=>20-.6*q);
+  const MR=Q.map(q=>20-1.2*q);
+  kill('natMonoChart');
+  C['natMonoChart']=new Chart(document.getElementById('natMonoChart'),{type:'line',data:{labels:Q.map(q=>q.toFixed(1)),datasets:[
+    {label:'Demand',data:D,borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'MR',data:MR,borderColor:COLORS.purple,borderWidth:2,pointRadius:0,borderDash:[6,4]},
+    {label:'MC (constant)',data:MC,borderColor:COLORS.pink,borderWidth:3,pointRadius:0},
+    {label:'ATC (declining)',data:ATC,borderColor:COLORS.green,borderWidth:3,pointRadius:0}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:'Natural Monopoly — LRAC still falling at market demand',font:{size:12}}},scales:{x:{title:{display:true,text:'Q'}},y:{title:{display:true,text:'$'},min:0,max:25}}}});
+}
+
+function drawMcomp(){
+  const Q=[];for(let q=1;q<=10;q+=.5)Q.push(q);
+  kill('mcompChart');
+  C['mcompChart']=new Chart(document.getElementById('mcompChart'),{type:'line',data:{labels:Q.map(q=>q.toFixed(1)),datasets:[
+    {label:'SR Demand',data:Q.map(q=>12-.8*q),borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'LR Demand (shifted left)',data:Q.map(q=>9-.8*q),borderColor:'#7fb3d3',borderWidth:3,pointRadius:0,borderDash:[5,5]},
+    {label:'MC',data:Q.map(q=>.2*q*q+2),borderColor:COLORS.pink,borderWidth:3,pointRadius:0,tension:.3},
+    {label:'ATC',data:Q.map(q=>.1*q*q-.5*q+5+8/q),borderColor:COLORS.green,borderWidth:2,pointRadius:0,tension:.3,borderDash:[4,4]}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:'Monop. Comp.: SR profit → entry → D shifts left → LR zero profit',font:{size:12}}},scales:{x:{title:{display:true,text:'Q'}},y:{title:{display:true,text:'$'},min:0,max:15}}}});
+}
+
+// ===== UNIT 5 =====
+function drawMRP(){
+  const L=[1,2,3,4,5,6,7,8];
+  const MP=[10,9,8,6,4,3,2,1],P=5;
+  kill('mrpChart');
+  C['mrpChart']=new Chart(document.getElementById('mrpChart'),{type:'line',data:{labels:L,datasets:[
+    {label:'MRP = MP × P (Labor Demand)',data:MP.map(m=>m*P),borderColor:COLORS.blue,borderWidth:3,pointRadius:4,tension:.3},
+    {label:'Wage = MRC = $20',data:Array(8).fill(20),borderColor:COLORS.pink,borderWidth:3,pointRadius:0,borderDash:[8,4]}
+  ]},options:{responsive:true,plugins:{title:{display:true,text:'Hire until MRP = Wage',font:{size:12}}},scales:{x:{title:{display:true,text:'Workers'}},y:{title:{display:true,text:'$'},min:0,max:55}}}});
+}
+
+function drawLabMkt(){
+  const L=[];for(let l=0;l<=10;l+=.5)L.push(l);
+  kill('labMktChart');
+  C['labMktChart']=new Chart(document.getElementById('labMktChart'),{type:'line',data:{labels:L.map(l=>l.toFixed(1)),datasets:[
+    {label:'Labor Demand (market MRP)',data:L.map(l=>15-l),borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'Labor Supply',data:L.map(l=>2+l),borderColor:COLORS.pink,borderWidth:3,pointRadius:0},
+    {label:'Market Wage = Firm MRC (horizontal)',data:L.map(()=>8.5),borderColor:COLORS.green,borderWidth:2,pointRadius:0,borderDash:[6,4]}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Workers'}},y:{title:{display:true,text:'Wage ($)'},min:0,max:20}}}});
+}
+
+function drawMonops(){
+  const L=[];for(let i=0;i<=10;i+=.5)L.push(i);
+  kill('monopsChart');
+  C['monopsChart']=new Chart(document.getElementById('monopsChart'),{type:'line',data:{labels:L.map(l=>l.toFixed(1)),datasets:[
+    {label:'MRP',data:L.map(l=>20-2*l),borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+    {label:'Labor Supply (AFC)',data:L.map(l=>2+l),borderColor:COLORS.green,borderWidth:3,pointRadius:0},
+    {label:'MRC (above S)',data:L.map(l=>2+2*l),borderColor:COLORS.pink,borderWidth:3,pointRadius:0,borderDash:[6,4]}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Workers'}},y:{title:{display:true,text:'$'},min:0,max:25}}}});
+}
+
+// ===== UNIT 6 =====
+function drawExt(){
+  const t=+document.getElementById('extType').value;
+  document.getElementById('extTypeV').textContent=t===0?'Negative 负':'Positive 正';
+  const Q=[];for(let i=0;i<=10;i+=.5)Q.push(i);
+  kill('extChart');
+  if(t===0){
+    C['extChart']=new Chart(document.getElementById('extChart'),{type:'line',data:{labels:Q.map(x=>x.toFixed(1)),datasets:[
+      {label:'Demand (PMB)',data:Q.map(q=>10-.8*q),borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+      {label:'Supply (PMC)',data:Q.map(q=>1+.5*q),borderColor:COLORS.green,borderWidth:3,pointRadius:0},
+      {label:'SMC = PMC + External cost',data:Q.map(q=>3+.5*q),borderColor:COLORS.pink,borderWidth:3,pointRadius:0,borderDash:[6,4]}
+    ]},options:{responsive:true,plugins:{title:{display:true,text:'Negative externality: Q_market > Q_optimal (overproduction)',font:{size:12}}},scales:{x:{title:{display:true,text:'Q'}},y:{title:{display:true,text:'$'},min:0,max:12}}}});
+  } else {
+    C['extChart']=new Chart(document.getElementById('extChart'),{type:'line',data:{labels:Q.map(x=>x.toFixed(1)),datasets:[
+      {label:'Demand (PMB)',data:Q.map(q=>10-.8*q),borderColor:COLORS.blue,borderWidth:3,pointRadius:0},
+      {label:'SMB = PMB + External benefit',data:Q.map(q=>13-.8*q),borderColor:COLORS.purple,borderWidth:3,pointRadius:0,borderDash:[6,4]},
+      {label:'Supply (PMC)',data:Q.map(q=>1+.5*q),borderColor:COLORS.green,borderWidth:3,pointRadius:0}
+    ]},options:{responsive:true,plugins:{title:{display:true,text:'Positive externality: Q_market < Q_optimal (underproduction)',font:{size:12}}},scales:{x:{title:{display:true,text:'Q'}},y:{title:{display:true,text:'$'},min:0,max:15}}}});
+  }
+}
+
+function drawLorenz(){
+  kill('lorenzChart');
+  C['lorenzChart']=new Chart(document.getElementById('lorenzChart'),{type:'line',data:{labels:['0%','20%','40%','60%','80%','100%'],datasets:[
+    {label:'Perfect Equality (45°)',data:[0,20,40,60,80,100],borderColor:COLORS.gray,borderWidth:2,pointRadius:0,borderDash:[5,5]},
+    {label:'Actual Lorenz',data:[0,5,15,30,55,100],borderColor:COLORS.blue,borderWidth:3,pointRadius:4,tension:.3,fill:{target:0,above:'rgba(17,138,178,.15)'}}
+  ]},options:{responsive:true,scales:{x:{title:{display:true,text:'Cumulative % Population'}},y:{title:{display:true,text:'Cumulative % Income'},min:0,max:100}}}});
+}
+
+function initAll(){
+  try{drawPPC()}catch(e){}
+  try{drawSD();drawSurp();drawElast();drawTax()}catch(e){}
+  try{drawTP();drawMP();drawAP();drawProdAll();drawAFC();drawAVC();drawATCBuild();drawMC();drawCost();drawMirror();drawLRAC();drawMarketFirm();drawPC();drawSupplyCurve();drawLRPC()}catch(e){}
+  try{drawMono();drawNatMono();drawMcomp()}catch(e){}
+  try{drawMRP();drawLabMkt();drawMonops()}catch(e){}
+  try{drawExt();drawLorenz()}catch(e){}
+}
+window.addEventListener('load',initAll);
+</script>
+</body>
+</html>
